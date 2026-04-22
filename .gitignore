@@ -1,0 +1,23 @@
+## [Visual Studio]
+*.user
+*.userosscache
+*.sln.docstates
+
+## [Build]
+bin/
+obj/
+
+## [Databases]
+*.db
+*.db-journal
+
+## [Secrets & Config]
+# appsettings.json dosyasını gizle (API KEYLER BURADA)
+appsettings.json
+# Ama şablonu (Example) izin vereceğiz
+!appsettings.Example.json
+
+## [.NET]
+.vs/
+.vscode/
+.DS_Store

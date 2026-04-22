@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"
+             x:Class="SportsAnalytics.MAUI.Views.DashboardPage"
+             Title="Sports Analytics"
+             BackgroundColor="#1A1A2E">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Best Team Header -->
+            <Frame BackgroundColor="#E94560" CornerRadius="15" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="🏆 TOP PERFORMING TEAM" TextColor="White" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                        <Frame BackgroundColor="White" CornerRadius="5" Padding="5,2" BorderColor="Transparent">
+                            <Label Text="{Binding FormStatus}" TextColor="#E94560" FontSize="10" FontAttributes="Bold"/>
+                        </Frame>
+                        <Frame BackgroundColor="#FFD700" CornerRadius="5" Padding="5,2" BorderColor="Transparent">
+                            <Label Text="{Binding FormTrend}" TextColor="Black" FontSize="10" FontAttributes="Bold"/>
+                        </Frame>
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding BestTeam.Name}" TextColor="White" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                        <Label Text="{Binding BestTeam.WinRate, StringFormat='Win Rate: {0:P1}'}" TextColor="White" Opacity="0.8"/>
+                        <Label Text="|" TextColor="White" Opacity="0.5"/>
+                        <Label Text="{Binding PowerScore, StringFormat='⚡ Power Score: {0:F1}'}" TextColor="Gold" FontAttributes="Bold"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+ 
+            <!-- AI Analyst Insights -->
+            <Frame BackgroundColor="#1F1D2B" CornerRadius="12" Padding="15" BorderColor="#3A3F54">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="🤖 AI Analyst Insights" TextColor="Cyan" FontSize="16" FontAttributes="Bold"/>
+                    <Label Text="{Binding AiComment}" TextColor="#D1D5DB" FontSize="14" LineBreakMode="WordWrap" FontAttributes="Italic"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Chart Section -->
+            <Label Text="📈 Performance Overview" TextColor="White" FontSize="20" FontAttributes="Bold"/>
+            <Frame BackgroundColor="#16213E" Padding="10" CornerRadius="12">
+                <lvc:CartesianChart Series="{Binding Series}" HeightRequest="250"/>
+            </Frame>
+
+            <!-- Trend Section -->
+            <Label Text="📉 Performance Trend (Last 5 Games)" TextColor="White" FontSize="20" FontAttributes="Bold"/>
+            <Frame BackgroundColor="#16213E" Padding="10" CornerRadius="12">
+                <lvc:CartesianChart Series="{Binding TrendSeries}" HeightRequest="200"/>
+            </Frame>
+
+            <!-- Comparison Section -->
+            <Label Text="⚔️ Team Comparison &amp; Insights" TextColor="White" FontSize="20" FontAttributes="Bold"/>
+            <Frame BackgroundColor="#16213E" Padding="20" CornerRadius="12">
+                <VerticalStackLayout Spacing="15">
+                    <!-- Most Stable Team Insight -->
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" Margin="0,0,0,10">
+                        <Label Text="💎 Most Stable Team:" TextColor="#888" FontSize="14"/>
+                        <Label Text="{Binding StableTeam.Name}" TextColor="Gold" FontSize="14" FontAttributes="Bold"/>
+                    </HorizontalStackLayout>
+                    
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                        <Picker Grid.Column="0" Title="Team 1" 
+                                ItemsSource="{Binding Teams}" ImageSource="team_icon.png"
+                                ItemDisplayBinding="{Binding Name}"
+                                SelectedItem="{Binding SelectedTeam1}"
+                                TextColor="White" TitleColor="Gray"/>
+                        <Picker Grid.Column="1" Title="Team 2"
+                                ItemsSource="{Binding Teams}"
+                                ItemDisplayBinding="{Binding Name}"
+                                SelectedItem="{Binding SelectedTeam2}"
+                                TextColor="White" TitleColor="Gray"/>
+                    </Grid>
+                    <Label Text="{Binding CompareResult}" 
+                           TextColor="#4CAF50" FontSize="16" 
+                           FontAttributes="Bold" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- List Section -->
+            <Label Text="📋 All Teams" TextColor="White" FontSize="20" FontAttributes="Bold"/>
+            <CollectionView ItemsSource="{Binding Teams}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="#16213E"
+                               BorderColor="#0F3460"
+                               CornerRadius="12"
+                               Margin="0,6"
+                               Padding="16">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="20"
+                                           FontAttributes="Bold"
+                                           TextColor="White"/>
+                                    <HorizontalStackLayout Spacing="16">
+                                        <Label FontSize="14">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="W: " TextColor="#888"/>
+                                                    <Span Text="{Binding Wins}" TextColor="#4CAF50" FontAttributes="Bold"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                        <Label FontSize="14">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="L: " TextColor="#888"/>
+                                                    <Span Text="{Binding Losses}" TextColor="#F44336" FontAttributes="Bold"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center">
+                                    <Label Text="{Binding WinRate, StringFormat='{0:P0}'}"
+                                           FontSize="24"
+                                           FontAttributes="Bold"
+                                           TextColor="#E94560"
+                                           HorizontalOptions="End"/>
+                                    <Label Text="Win Rate"
+                                           FontSize="11"
+                                           TextColor="#888"
+                                           HorizontalOptions="End"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
